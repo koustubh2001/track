@@ -1,0 +1,19 @@
+<div class="page">
+  <div class="header">
+    <h2>{{ title() }}</h2>
+    <a class="btn" routerLink="/reports">View Reports</a>
+  </div>
+  <div class="list">
+    <div class="item" *ngFor="let v of items()" [class.enroute]="v.status==='enroute'" [class.idle]="v.status==='idle'" [class.delayed]="v.status==='delayed'">
+      <div class="meta">
+        <div class="name">{{ v.name }}</div>
+        <div class="status">{{ v.status }}</div>
+      </div>
+      <div class="actions">
+        <a routerLink="/drivers" class="btn">Assign Driver</a>
+        <a routerLink="/schedule" class="btn alt">Schedule</a>
+      </div>
+    </div>
+  </div>
+</div>
+

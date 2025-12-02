@@ -1,0 +1,5 @@
+.page { padding: 24px; }
+.table { background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(16,24,40,0.06); }
+.row { display: grid; grid-template-columns: 200px 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+.row.head { font-weight: 700; background: #fafafa; }
+

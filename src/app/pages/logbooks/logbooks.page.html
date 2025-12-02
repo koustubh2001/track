@@ -1,0 +1,16 @@
+<div class="page">
+  <div class="header">
+    <h2>{{ title() }}</h2>
+  </div>
+  <div class="table">
+    <div class="row head">
+      <div>Date</div>
+      <div>Note</div>
+    </div>
+    <div class="row" *ngFor="let e of entries()">
+      <div>{{ e.ts }}</div>
+      <div>{{ e.note }}</div>
+    </div>
+  </div>
+</div>
+

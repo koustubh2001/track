@@ -1,0 +1,5 @@
+.page { padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(16,24,40,0.06); padding: 16px; }
+

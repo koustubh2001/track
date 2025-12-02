@@ -1,0 +1,12 @@
+.page { padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+.btn { background: #1e40af; color: #fff; padding: 8px 12px; border-radius: 12px; text-decoration: none; }
+.btn.alt { background: #f59e0b; color: #111827; }
+.list { display: grid; gap: 12px; margin-top: 12px; }
+.item { background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(16,24,40,0.06); padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+.item.enroute .status { color: #1e40af; }
+.item.idle .status { color: #64748b; }
+.item.delayed .status { color: #b91c1c; }
+.actions { display: flex; gap: 8px; }
+.name { font-weight: 600; }
+

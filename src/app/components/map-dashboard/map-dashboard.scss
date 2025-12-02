@@ -1,0 +1,114 @@
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --nav: #ffefe9;
+  --accent-red: #ff4d4d;
+  --accent-blue: #1e3a8a;
+  --accent-yellow: #f59e0b;
+  --card: #ffffff;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+  --radius: 16px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 420px;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.left-nav {
+  background: var(--nav);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.brand { font-weight: 700; font-size: 20px; }
+nav { display: grid; gap: 8px; }
+.nav-item { padding: 10px 12px; border-radius: 12px; cursor: pointer; }
+.nav-item.active { background: #ffd6cd; }
+.nav-bottom { margin-top: auto; display: grid; gap: 8px; }
+
+.center {
+  padding: 24px;
+  overflow: auto;
+}
+.header { display: flex; align-items: center; justify-content: space-between; }
+.controls { display: flex; gap: 8px; }
+.controls select, .controls input { padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+.kpi { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: grid; gap: 6px; }
+.kpi-icon { font-size: 24px; }
+.kpi-title { color: var(--muted); font-size: 14px; }
+.kpi-value { font-size: 24px; font-weight: 700; }
+
+.charts { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 16px; }
+.chart-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.chart-title { font-weight: 600; margin-bottom: 8px; }
+.chart-body { position: relative; height: 220px; }
+.bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; height: 100%; }
+.bars .bar { background: #ff5b57; border-radius: 8px; }
+.line { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; }
+
+.summary-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.summary-title { font-weight: 600; margin-bottom: 8px; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.summary-item { background: #fafafa; border-radius: 12px; padding: 12px; }
+.summary-label { color: var(--muted); margin-bottom: 8px; }
+.status-bars { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.status-bars .bar { height: 10px; border-radius: 999px; }
+.status-bars .blue { background: #5171ff; }
+.status-bars .gray { background: #cbd5e1; }
+.status-bars .red { background: #ff5b57; }
+.pill { display: inline-block; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+.pill.yellow { background: #fff5d6; color: #a16207; }
+.pill.blue { background: #e5edff; color: #1e40af; }
+.pill.red { background: #ffe4e6; color: #b91c1c; }
+
+.right {
+  padding: 24px;
+  background: #fcfcfc;
+  border-left: 1px solid #f1f5f9;
+}
+.top-search { display: flex; gap: 12px; align-items: center; }
+.top-search input { flex: 1; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; }
+.avatar { width: 36px; height: 36px; border-radius: 999px; background: #ffd6cd; display: grid; place-items: center; font-weight: 700; }
+
+.map-card { margin-top: 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+.map-title { font-weight: 600; margin-bottom: 8px; }
+.map-mini { height: 260px; border-radius: 12px; overflow: hidden; }
+
+.reminders { margin-top: 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+.rem-title { font-weight: 600; margin-bottom: 12px; }
+.rem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rem-item { background: #fafafa; border-radius: 12px; padding: 12px; }
+
+.vehicle-marker {
+  position: relative;
+  transform: translate(-50%, -50%);
+}
+.vehicle-marker .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+.vehicle-marker .bubble {
+  position: absolute;
+  top: -40px;
+  left: 16px;
+  background: rgba(17,24,39,0.9);
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 6px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.vehicle-marker .row { display: flex; gap: 8px; justify-content: space-between; }
+.btn { background: #1e40af; color: #fff; padding: 8px 12px; border-radius: 12px; text-decoration: none; }
+.btn.alt { background: #f59e0b; color: #111827; }
+.row { display: flex; gap: 8px; }

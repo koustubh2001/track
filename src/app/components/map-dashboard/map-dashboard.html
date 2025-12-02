@@ -1,0 +1,142 @@
+<div class="layout">
+  <aside class="left-nav">
+    <div class="brand">Vehicle Tracker</div>
+    <nav>
+      <a class="nav-item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a class="nav-item" routerLink="/map-overview" routerLinkActive="active">Map overview</a>
+      <a class="nav-item" routerLink="/vehicles" routerLinkActive="active">Vehicles</a>
+      <a class="nav-item" routerLink="/drivers" routerLinkActive="active">Drivers</a>
+      <a class="nav-item" routerLink="/schedule" routerLinkActive="active">Schedule</a>
+      <a class="nav-item" routerLink="/logbooks" routerLinkActive="active">Logbooks</a>
+      <a class="nav-item" routerLink="/reports" routerLinkActive="active">Reports</a>
+    </nav>
+    <div class="nav-bottom">
+      <a class="nav-item" routerLink="/settings" routerLinkActive="active">Settings</a>
+      <a class="nav-item" routerLink="/download" routerLinkActive="active">Download PDF</a>
+      <a class="nav-item" routerLink="/logout">Log out</a>
+      <a class="nav-item" routerLink="/settings">Dark Mode</a>
+    </div>
+  </aside>
+
+  <main class="center">
+    <div class="header">
+      <h2>History</h2>
+      <div class="controls">
+        <select>
+          <option>Select vehicle</option>
+        </select>
+        <input type="text" placeholder="From" />
+        <input type="text" placeholder="To" />
+      </div>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi">
+        <div class="kpi-icon">🚗</div>
+        <div class="kpi-title">Total Vehicles</div>
+        <div class="kpi-value">{{ getCount('all') }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon">🟦</div>
+        <div class="kpi-title">Moving Vehicle</div>
+        <div class="kpi-value">{{ getCount('enroute') }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon">🟥</div>
+        <div class="kpi-title">Parked Vehicle</div>
+        <div class="kpi-value">{{ getCount('idle') }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-icon">🟨</div>
+        <div class="kpi-title">Idle Vehicle</div>
+        <div class="kpi-value">{{ getCount('delayed') }}</div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <div class="chart-title">Trips & Mileage</div>
+        <div class="chart-body">
+          <div class="bars">
+            <div class="bar" style="height: 60%"></div>
+            <div class="bar" style="height: 80%"></div>
+            <div class="bar" style="height: 40%"></div>
+            <div class="bar" style="height: 90%"></div>
+            <div class="bar" style="height: 55%"></div>
+            <div class="bar" style="height: 70%"></div>
+            <div class="bar" style="height: 35%"></div>
+            <div class="bar" style="height: 65%"></div>
+          </div>
+          <svg class="line" viewBox="0 0 400 120" preserveAspectRatio="none">
+            <polyline points="0,80 50,60 100,100 150,40 200,90 250,50 300,110 350,70 400,85" fill="none" stroke="#1e3a8a" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-title">Activity Summary</div>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label">Status</div>
+            <div class="status-bars">
+              <div class="bar blue" [style.width]="ratio('enroute') + '%' "></div>
+              <div class="bar gray" [style.width]="ratio('idle') + '%' "></div>
+              <div class="bar red" [style.width]="ratio('delayed') + '%' "></div>
+            </div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Mileage</div>
+            <div class="pill yellow">5–20</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Speeding</div>
+            <div class="pill blue">Top {{ avgSpeed() + 30 }} mph</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Services</div>
+            <div class="pill red">Last check-in 2,250 km</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="right">
+    <div class="top-search">
+      <input type="text" placeholder="Enter vehicle model, registration number" />
+      <div class="avatar">A</div>
+    </div>
+      <div class="map-card">
+        <div class="map-title">Map</div>
+        <div id="mapCard" class="map-mini"></div>
+      </div>
+    <div class="reminders">
+      <div class="rem-title">Reminder (4)</div>
+      <div class="rem-grid">
+        <div class="rem-item">
+          <div>Toyota Camry 2012</div>
+          <div>169000 km</div>
+          <div>12/07/2022</div>
+        </div>
+        <div class="rem-item">
+          <div>Toyota Camry 2022</div>
+          <div>25000 km</div>
+          <div>02/05/2022</div>
+        </div>
+        <div class="rem-item">
+          <div>Toyota Camry 2018</div>
+          <div>78000 km</div>
+          <div>21/07/2022</div>
+        </div>
+        <div class="rem-item">
+          <div>Toyota Yaris 2015</div>
+          <div>220000 km</div>
+          <div>08/05/2022</div>
+        </div>
+      </div>
+      <div class="row">
+        <a class="btn" routerLink="/vehicles">Add</a>
+        <a class="btn alt" routerLink="/reports">View All</a>
+      </div>
+    </div>
+  </aside>
+</div>

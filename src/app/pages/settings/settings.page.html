@@ -1,0 +1,12 @@
+<div class="page" [class.dark]="dark()">
+  <div class="header">
+    <h2>{{ title() }}</h2>
+    <button class="btn" (click)="toggleDark()">Toggle Dark</button>
+  </div>
+  <div class="grid">
+    <div class="card">Theme</div>
+    <div class="card">Notifications</div>
+    <div class="card">Integrations</div>
+  </div>
+</div>
+

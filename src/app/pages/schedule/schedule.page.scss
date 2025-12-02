@@ -1,0 +1,8 @@
+.page { padding: 24px; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+.btn { background: #1e40af; color: #fff; padding: 8px 12px; border-radius: 12px; text-decoration: none; }
+.timeline { display: grid; gap: 8px; margin-top: 12px; }
+.slot { background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(16,24,40,0.06); padding: 12px; display: flex; justify-content: space-between; }
+.route { font-weight: 600; }
+.window { color: #64748b; }
+

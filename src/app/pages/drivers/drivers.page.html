@@ -1,0 +1,17 @@
+<div class="page">
+  <div class="header">
+    <h2>{{ title() }}</h2>
+    <a class="btn" routerLink="/schedule">Create Schedule</a>
+  </div>
+  <div class="grid">
+    <div class="card" *ngFor="let d of drivers()">
+      <div class="name">{{ d.name }}</div>
+      <div class="badge">⭐ {{ d.rating }}</div>
+      <div class="row">
+        <a class="btn" routerLink="/logbooks">Logbook</a>
+        <a class="btn alt" routerLink="/reports">Performance</a>
+      </div>
+    </div>
+  </div>
+</div>
+
